@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>555 Timer and Multivibrators - Interactive Test Site</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .section h2 {
+            color: #5a4fcf;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #5a4fcf;
+            padding-bottom: 10px;
+        }
+
+        .circuit-diagram {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .pin-diagram {
+            display: grid;
+            grid-template-columns: 1fr 200px 1fr;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .pin-list {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #5a4fcf;
+        }
+
+        .calculator {
+            background: #f0f8ff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #5a4fcf;
+            margin: 20px 0;
+        }
+
+        .calculator h3 {
+            color: #5a4fcf;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-field label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .input-field input, .input-field select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-field input:focus, .input-field select:focus {
+            outline: none;
+            border-color: #5a4fcf;
+        }
+
+        .calc-button {
+            background: linear-gradient(45deg, #5a4fcf, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .calc-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(90, 79, 207, 0.3);
+        }
+
+        .result {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .formula-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(90, 79, 207, 0.1);
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: #5a4fcf;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 0 0 15px 15px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .waveform {
+            background: #000;
+            height: 150px;
+            border-radius: 8px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pulse {
+            height: 60px;
+            background: #00ff00;
+            position: absolute;
+            top: 45px;
+            animation: pulse-animation 2s infinite;
+            border-radius: 2px;
+        }
+
+        @keyframes pulse-animation {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .biomedical-app {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #e91e63;
+        }
+
+        .biomedical-app h4 {
+            color: #ad1457;
+            margin-bottom: 10px;
+        }
+
+        .ic-555-chip {
+            width: 200px;
+            height: 250px;
+            background: #2c3e50;
+            border-radius: 10px;
+            margin: 0 auto;
+            position: relative;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .ic-555-chip::before {
+            content: "NE555";
+            position: absolute;
+            top: 20px;
+            font-size: 18px;
+        }
+
+        .pin {
+            width: 30px;
+            height: 8px;
+            background: #95a5a6;
+            position: absolute;
+            border-radius: 2px;
+        }
+
+        .pin.left {
+            left: -15px;
+        }
+
+        .pin.right {
+            right: -15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 555 Timer & Multivibrators</h1>
+            <p>Interactive Learning and Testing Platform</p>
+        </div>
+
+        <div class="section">
+            <h2>📋 IC 555 Timer Overview</h2>
+            <p>The 555 Timer is one of the most popular and versatile integrated circuits ever produced. It can be configured to produce accurate time delays or oscillations.</p>
+            
+            <div class="pin-diagram">
+                <div class="pin-list">
+                    <h4>Left Pins:</h4>
+                    <p><strong>Pin 1:</strong> GND (Ground)</p>
+                    <p><strong>Pin 2:</strong> TRIG (Trigger)</p>
+                    <p><strong>Pin 3:</strong> OUT (Output)</p>
+                    <p><strong>Pin 4:</strong> RESET</p>
+                </div>
+                
+                <div class="ic-555-chip">
+                    <div class="pin left" style="top: 200px;"></div>
+                    <div class="pin left" style="top: 160px;"></div>
+                    <div class="pin left" style="top: 120px;"></div>
+                    <div class="pin left" style="top: 80px;"></div>
+                    <div class="pin right" style="top: 80px;"></div>
+                    <div class="pin right" style="top: 120px;"></div>
+                    <div class="pin right" style="top: 160px;"></div>
+                    <div class="pin right" style="top: 200px;"></div>
+                </div>
+                
+                <div class="pin-list">
+                    <h4>Right Pins:</h4>
+                    <p><strong>Pin 8:</strong> VCC (Supply)</p>
+                    <p><strong>Pin 7:</strong> DISCH (Discharge)</p>
+                    <p><strong>Pin 6:</strong> THRES (Threshold)</p>
+                    <p><strong>Pin 5:</strong> CTRL (Control)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('astable')">Astable Multivibrator</button>
+                <button class="tab" onclick="showTab('monostable')">Monostable Multivibrator</button>
+            </div>
+
+            <div id="astable" class="tab-content active">
+                <h3>Astable Multivibrator (Free-Running Oscillator)</h3>
+                <p>In astable mode, the 555 timer generates a continuous stream of rectangular pulses without any external trigger.</p>
+                
+                <div class="formula-box">
+                    <strong>Formulas:</strong><br>
+                    • Time High: T_high = 0.693 × (RA + RB) × C<br>
+                    • Time Low: T_low = 0.693 × RB × C<br>
+                    • Frequency: f = 1.44 / [(RA + 2×RB) × C]<br>
+                    • Duty Cycle: D = (RA + RB) / (RA + 2×RB) × 100%
+                </div>
+
+                <div class="calculator">
+                    <h3>🧮 Astable Calculator</h3>
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label for="ra-astable">Resistor RA:</label>
+                            <input type="number" id="ra-astable" value="1000" step="100">
+                        </div>
+                        <div class="input-field">
+                            <label for="ra-unit-astable">RA Unit:</label>
+                            <select id="ra-unit-astable">
+                                <option value="1">Ω</option>
+                                <option value="1000" selected>kΩ</option>
+                                <option value="1000000">MΩ</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="rb-astable">Resistor RB:</label>
+                            <input type="number" id="rb-astable" value="10000" step="100">
+                        </div>
+                        <div class="input-field">
+                            <label for="rb-unit-astable">RB Unit:</label>
+                            <select id="rb-unit-astable">
+                                <option value="1">Ω</option>
+                                <option value="1000" selected>kΩ</option>
+                                <option value="1000000">MΩ</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="c-astable">Capacitor C:</label>
+                            <input type="number" id="c-astable" value="1" step="0.1">
+                        </div>
+                        <div class="input-field">
+                            <label for="c-unit-astable">C Unit:</label>
+                            <select id="c-unit-astable">
+                                <option value="0.000000001">nF</option>
+                                <option value="0.000001" selected>μF</option>
+                                <option value="0.001">mF</option>
+                                <option value="1">F</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="calc-button" onclick="calculateAstable()">Calculate Astable Parameters</button>
+                    <div id="astable-result" class="result">Enter values and click Calculate</div>
+                </div>
+
+                <div class="biomedical-app">
+                    <h4>🏥 Biomedical Application: Heart Rate Monitor</h4>
+                    <p>Used to generate clock pulses for heart rate monitors, creating blinking LEDs for each detected heartbeat, or timing circuits in infusion pumps to control fluid delivery rates.</p>
+                </div>
+
+                <div class="waveform">
+                    <div class="pulse" id="astable-pulse" style="width: 40px;"></div>
+                </div>
+            </div>
+
+            <div id="monostable" class="tab-content">
+                <h3>Monostable Multivibrator (One-Shot)</h3>
+                <p>In monostable mode, the 555 timer generates a single output pulse of specific duration when triggered.</p>
+                
+                <div class="formula-box">
+                    <strong>Formula:</strong><br>
+                    • Pulse Duration: T = 1.1 × RA × C
+                </div>
+
+                <div class="calculator">
+                    <h3>🧮 Monostable Calculator</h3>
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label for="ra-monostable">Resistor RA:</label>
+                            <input type="number" id="ra-monostable" value="100" step="10">
+                        </div>
+                        <div class="input-field">
+                            <label for="ra-unit-monostable">RA Unit:</label>
+                            <select id="ra-unit-monostable">
+                                <option value="1">Ω</option>
+                                <option value="1000" selected>kΩ</option>
+                                <option value="1000000">MΩ</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="c-monostable">Capacitor C:</label>
+                            <input type="number" id="c-monostable" value="10" step="1">
+                        </div>
+                        <div class="input-field">
+                            <label for="c-unit-monostable">C Unit:</label>
+                            <select id="c-unit-monostable">
+                                <option value="0.000000001">nF</option>
+                                <option value="0.000001" selected>μF</option>
+                                <option value="0.001">mF</option>
+                                <option value="1">F</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="calc-button" onclick="calculateMonostable()">Calculate Pulse Duration</button>
+                    <div id="monostable-result" class="result">Enter values and click Calculate</div>
+                </div>
+
+                <div class="biomedical-app">
+                    <h4>🏥 Biomedical Application: Medical Device Alarms</h4>
+                    <p>Used in alarm circuits for medical devices like ventilators, creating timed warning lights or sounds when pressure drops are detected. Also used for switch debouncing in medical equipment buttons.</p>
+                </div>
+
+                <button class="calc-button" onclick="triggerMonostable()" style="margin: 20px auto;">Trigger Monostable Pulse</button>
+                <div class="waveform">
+                    <div class="pulse" id="monostable-pulse" style="width: 0px; background: #ff6b6b;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📚 Practice Problems</h2>
+            <div class="calculator">
+                <h3>🎯 Test Your Knowledge</h3>
+                <p><strong>Problem 1:</strong> In an astable circuit, RA = 1kΩ, RB = 10kΩ, C = 1μF. Calculate frequency and duty cycle.</p>
+                <button class="calc-button" onclick="showSolution1()">Show Solution</button>
+                <div id="solution1" class="result" style="display:none;">
+                    Frequency = 1.44/[(1k + 2×10k) × 1μF] = 1.44/21k×1μ ≈ 68.6 Hz<br>
+                    Duty Cycle = (1k + 10k)/(1k + 2×10k) × 100% = 11k/21k × 100% ≈ 52.4%
+                </div>
+                
+                <p style="margin-top: 20px;"><strong>Problem 2:</strong> For a monostable circuit with RA = 100kΩ, C = 10μF, find pulse duration.</p>
+                <button class="calc-button" onclick="showSolution2()">Show Solution</button>
+                <div id="solution2" class="result" style="display:none;">
+                    Pulse Duration = 1.1 × 100kΩ × 10μF = 1.1 × 100×10³ × 10×10⁻⁶ = 1.1 seconds
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        function calculateAstable() {
+            const ra = parseFloat(document.getElementById('ra-astable').value) * parseFloat(document.getElementById('ra-unit-astable').value);
+            const rb = parseFloat(document.getElementById('rb-astable').value) * parseFloat(document.getElementById('rb-unit-astable').value);
+            const c = parseFloat(document.getElementById('c-astable').value) * parseFloat(document.getElementById('c-unit-astable').value);
+            
+            const tHigh = 0.693 * (ra + rb) * c;
+            const tLow = 0.693 * rb * c;
+            const frequency = 1.44 / ((ra + 2 * rb) * c);
+            const dutyCycle = ((ra + rb) / (ra + 2 * rb)) * 100;
+            
+            const result = `
+                <strong>Results:</strong><br>
+                Time High: ${tHigh.toExponential(3)} seconds<br>
+                Time Low: ${tLow.toExponential(3)} seconds<br>
+                Frequency: ${frequency.toFixed(2)} Hz<br>
+                Duty Cycle: ${dutyCycle.toFixed(1)}%
+            `;
+            
+            document.getElementById('astable-result').innerHTML = result;
+            
+            // Animate the pulse based on calculated values
+            const pulse = document.getElementById('astable-pulse');
+            const period = 1 / frequency * 1000; // Convert to milliseconds
+            const highTime = (dutyCycle / 100) * period;
+            
+            pulse.style.animation = `none`;
+            setTimeout(() => {
+                pulse.style.animation = `astablePulse ${period}ms infinite`;
+                pulse.style.setProperty('--high-time', `${highTime}ms`);
+            }, 10);
+        }
+
+        function calculateMonostable() {
+            const ra = parseFloat(document.getElementById('ra-monostable').value) * parseFloat(document.getElementById('ra-unit-monostable').value);
+            const c = parseFloat(document.getElementById('c-monostable').value) * parseFloat(document.getElementById('c-unit-monostable').value);
+            
+            const pulseDuration = 1.1 * ra * c;
+            
+            const result = `
+                <strong>Result:</strong><br>
+                Pulse Duration: ${pulseDuration.toExponential(3)} seconds (${(pulseDuration * 1000).toFixed(2)} ms)
+            `;
+            
+            document.getElementById('monostable-result').innerHTML = result;
+        }
+
+        function triggerMonostable() {
+            const ra = parseFloat(document.getElementById('ra-monostable').value) * parseFloat(document.getElementById('ra-unit-monostable').value);
+            const c = parseFloat(document.getElementById('c-monostable').value) * parseFloat(document.getElementById('c-unit-monostable').value);
+            const pulseDuration = 1.1 * ra * c * 1000; // Convert to milliseconds
+            
+            const pulse = document.getElementById('monostable-pulse');
+            pulse.style.width = '80%';
+            pulse.style.transition = 'width 0.1s';
+            
+            setTimeout(() => {
+                pulse.style.width = '0px';
+                pulse.style.transition = `width ${Math.min(pulseDuration, 3000)}ms ease-out`;
+            }, 100);
+        }
+
+        function showSolution1() {
+            document.getElementById('solution1').style.display = 'block';
+        }
+
+        function showSolution2() {
+            document.getElementById('solution2').style.display = 'block';
+        }
+
+        // Add custom CSS for astable animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes astablePulse {
+                0% { width: 80%; opacity: 1; }
+                var(--high-time, 50%) { width: 80%; opacity: 1; }
+                var(--high-time, 50%) { width: 10%; opacity: 0.3; }
+                100% { width: 10%; opacity: 0.3; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize with default calculations
+        window.addEventListener('load', () => {
+            calculateAstable();
+            calculateMonostable();
+        });
+    </script>
+</body>
+</html>
