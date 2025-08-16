@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Filters Cheat Sheet 📝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #666;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .filter-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .filter-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .filter-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            color: white;
+        }
+
+        .lpf-icon { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+        .hpf-icon { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+        .bpf-icon { background: linear-gradient(135deg, #45b7d1, #96c93d); }
+        .brf-icon { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .concept {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .diagram {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diagram::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(102, 126, 234, 0.05) 10px,
+                rgba(102, 126, 234, 0.05) 20px
+            );
+            animation: shimmer 3s linear infinite;
+        }
+
+        .circuit-svg {
+            width: 100%;
+            max-width: 400px;
+            height: 200px;
+            background: white;
+            border-radius: 10px;
+            margin: 10px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .problem-box {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .solution {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .biomedical-app {
+            background: linear-gradient(135deg, #e8f5e8, #f0f8ff);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #4caf50;
+            position: relative;
+        }
+
+        .biomedical-app::before {
+            content: '🏥';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .frequency-response {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .freq-graph {
+            width: 200px;
+            height: 100px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            align-items: end;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .interactive-calc {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .calc-inputs {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .calc-input {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .calc-input label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .calc-input input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .calc-result {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Active Filters Cheat Sheet 📝</h1>
+            <p>Concise summary of active filters built using op-amps</p>
+        </div>
+
+        <div class="filter-grid">
+            <!-- Low Pass Filter -->
+            <div class="filter-card">
+                <div class="filter-title">
+                    <div class="filter-icon lpf-icon">📉</div>
+                    1. Low Pass Filter (LPF)
+                </div>
+
+                <div class="section">
+                    <h3>Concept Explanation</h3>
+                    <div class="concept">
+                        A low-pass filter passes signals with frequency lower than the cutoff frequency (fc) and attenuates higher frequencies. Used to remove high-frequency noise.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Circuit Diagram</h3>
+                    <div class="diagram">
+                        <svg class="circuit-svg" viewBox="0 0 400 200">
+                            <!-- Input -->
+                            <line x1="20" y1="100" x2="60" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="10" y="95" font-size="12" fill="#333">Vin</text>
+                            
+                            <!-- Resistor -->
+                            <rect x="60" y="90" width="40" height="20" fill="none" stroke="#333" stroke-width="2"/>
+                            <text x="70" y="85" font-size="12" fill="#333">R</text>
+                            
+                            <!-- Connection point -->
+                            <circle cx="130" cy="100" r="3" fill="#333"/>
+                            
+                            <!-- Capacitor -->
+                            <line x1="130" y1="100" x2="130" y2="130" stroke="#333" stroke-width="2"/>
+                            <line x1="125" y1="135" x2="135" y2="135" stroke="#333" stroke-width="3"/>
+                            <line x1="125" y1="140" x2="135" y2="140" stroke="#333" stroke-width="3"/>
+                            <line x1="130" y1="140" x2="130" y2="160" stroke="#333" stroke-width="2"/>
+                            <text x="140" y="140" font-size="12" fill="#333">C</text>
+                            
+                            <!-- Ground -->
+                            <line x1="130" y1="160" x2="130" y2="170" stroke="#333" stroke-width="2"/>
+                            <line x1="120" y1="170" x2="140" y2="170" stroke="#333" stroke-width="3"/>
+                            
+                            <!-- Output -->
+                            <line x1="130" y1="100" x2="180" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="185" y="95" font-size="12" fill="#333">Vout</text>
+                            
+                            <!-- Frequency response -->
+                            <text x="220" y="40" font-size="14" fill="#667eea" font-weight="bold">Frequency Response</text>
+                            <path d="M240 60 L300 60 L320 80 L360 120" fill="none" stroke="#ff6b6b" stroke-width="3"/>
+                            <text x="290" y="55" font-size="10" fill="#333">fc</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Formula & Derivation</h3>
+                    <div class="formula-box">
+                        fc = 1/(2πRC)
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Interactive Calculator</h3>
+                    <div class="interactive-calc">
+                        <div class="calc-inputs">
+                            <div class="calc-input">
+                                <label>Resistance (kΩ):</label>
+                                <input type="number" id="lpf-r" value="10" step="0.1">
+                            </div>
+                            <div class="calc-input">
+                                <label>Capacitance (μF):</label>
+                                <input type="number" id="lpf-c" value="0.1" step="0.01">
+                            </div>
+                        </div>
+                        <div class="calc-result" id="lpf-result">fc ≈ 159 Hz</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Sample Problem</h3>
+                    <div class="problem-box">
+                        <strong>Problem:</strong> Calculate fc for LPF with R=10kΩ and C=0.1μF
+                        <div class="solution">
+                            <strong>Solution:</strong> fc = 1/(2π×10×10³×0.1×10⁻⁶) ≈ 159 Hz
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Biomedical Application</h3>
+                    <div class="biomedical-app">
+                        <strong>ECG (Electrocardiogram) machines:</strong> Removes high-frequency noise like power line interference (50/60 Hz) and muscle contraction artifacts (EMG noise) from cardiac signals.
+                    </div>
+                </div>
+            </div>
+
+            <!-- High Pass Filter -->
+            <div class="filter-card">
+                <div class="filter-title">
+                    <div class="filter-icon hpf-icon">📈</div>
+                    2. High Pass Filter (HPF)
+                </div>
+
+                <div class="section">
+                    <h3>Concept Explanation</h3>
+                    <div class="concept">
+                        A high-pass filter passes signals with frequency higher than the cutoff frequency and attenuates lower frequencies. Used to remove low-frequency drift or DC offset.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Circuit Diagram</h3>
+                    <div class="diagram">
+                        <svg class="circuit-svg" viewBox="0 0 400 200">
+                            <!-- Input -->
+                            <line x1="20" y1="100" x2="60" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="10" y="95" font-size="12" fill="#333">Vin</text>
+                            
+                            <!-- Capacitor -->
+                            <line x1="65" y1="95" x2="75" y2="95" stroke="#333" stroke-width="3"/>
+                            <line x1="65" y1="105" x2="75" y2="105" stroke="#333" stroke-width="3"/>
+                            <text x="55" y="85" font-size="12" fill="#333">C</text>
+                            
+                            <!-- Connection point -->
+                            <circle cx="130" cy="100" r="3" fill="#333"/>
+                            <line x1="100" y1="100" x2="130" y2="100" stroke="#333" stroke-width="2"/>
+                            
+                            <!-- Resistor -->
+                            <line x1="130" y1="100" x2="130" y2="130" stroke="#333" stroke-width="2"/>
+                            <rect x="120" y="130" width="20" height="40" fill="none" stroke="#333" stroke-width="2"/>
+                            <line x1="130" y1="170" x2="130" y2="180" stroke="#333" stroke-width="2"/>
+                            <text x="145" y="155" font-size="12" fill="#333">R</text>
+                            
+                            <!-- Ground -->
+                            <line x1="120" y1="180" x2="140" y2="180" stroke="#333" stroke-width="3"/>
+                            
+                            <!-- Output -->
+                            <line x1="130" y1="100" x2="180" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="185" y="95" font-size="12" fill="#333">Vout</text>
+                            
+                            <!-- Frequency response -->
+                            <text x="220" y="40" font-size="14" fill="#667eea" font-weight="bold">Frequency Response</text>
+                            <path d="M240 120 L260 80 L300 60 L360 60" fill="none" stroke="#4ecdc4" stroke-width="3"/>
+                            <text x="250" y="135" font-size="10" fill="#333">fc</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Formula</h3>
+                    <div class="formula-box">
+                        fc = 1/(2πRC)
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Interactive Calculator</h3>
+                    <div class="interactive-calc">
+                        <div class="calc-inputs">
+                            <div class="calc-input">
+                                <label>Cutoff Freq (Hz):</label>
+                                <input type="number" id="hpf-fc" value="1" step="0.1">
+                            </div>
+                            <div class="calc-input">
+                                <label>Resistance (kΩ):</label>
+                                <input type="number" id="hpf-r" value="100" step="1">
+                            </div>
+                        </div>
+                        <div class="calc-result" id="hpf-result">C ≈ 1.59 μF</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Sample Problem</h3>
+                    <div class="problem-box">
+                        <strong>Problem:</strong> Calculate C for HPF with fc=1Hz and R=100kΩ
+                        <div class="solution">
+                            <strong>Solution:</strong> C = 1/(2π×1×100×10³) ≈ 1.59 μF
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Biomedical Application</h3>
+                    <div class="biomedical-app">
+                        <strong>ECG circuits:</strong> Removes low-frequency baseline wander caused by patient breathing or movement, which can shift the entire signal up or down.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Band Pass Filter -->
+            <div class="filter-card">
+                <div class="filter-title">
+                    <div class="filter-icon bpf-icon">📊</div>
+                    3. Band Pass Filter (BPF)
+                </div>
+
+                <div class="section">
+                    <h3>Concept Explanation</h3>
+                    <div class="concept">
+                        A band-pass filter passes frequencies within a certain range (the "passband") and rejects frequencies outside that range. Combination of HPF and LPF.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Block Diagram</h3>
+                    <div class="diagram">
+                        <svg class="circuit-svg" viewBox="0 0 400 200">
+                            <!-- Input -->
+                            <line x1="20" y1="100" x2="60" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="10" y="95" font-size="12" fill="#333">Vin</text>
+                            
+                            <!-- HPF Block -->
+                            <rect x="60" y="80" width="80" height="40" fill="#e8f4f8" stroke="#4ecdc4" stroke-width="2"/>
+                            <text x="90" y="105" font-size="14" fill="#333">HPF</text>
+                            <text x="85" y="75" font-size="10" fill="#4ecdc4">fc1</text>
+                            
+                            <!-- Connection -->
+                            <line x1="140" y1="100" x2="180" y2="100" stroke="#333" stroke-width="2"/>
+                            
+                            <!-- LPF Block -->
+                            <rect x="180" y="80" width="80" height="40" fill="#ffe8e8" stroke="#ff6b6b" stroke-width="2"/>
+                            <text x="210" y="105" font-size="14" fill="#333">LPF</text>
+                            <text x="205" y="75" font-size="10" fill="#ff6b6b">fc2</text>
+                            
+                            <!-- Output -->
+                            <line x1="260" y1="100" x2="300" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="305" y="95" font-size="12" fill="#333">Vout</text>
+                            
+                            <!-- Frequency response -->
+                            <text x="80" y="150" font-size="14" fill="#667eea" font-weight="bold">Frequency Response</text>
+                            <path d="M60 170 L120 170 L140 150 L200 150 L220 170 L280 170" fill="none" stroke="#45b7d1" stroke-width="3"/>
+                            <text x="130" y="185" font-size="10" fill="#333">fc1</text>
+                            <text x="210" y="185" font-size="10" fill="#333">fc2</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Formula</h3>
+                    <div class="formula-box">
+                        BW = fc2 - fc1<br>
+                        (where fc1 < fc2)
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Interactive Calculator</h3>
+                    <div class="interactive-calc">
+                        <div class="calc-inputs">
+                            <div class="calc-input">
+                                <label>Lower fc (Hz):</label>
+                                <input type="number" id="bpf-fc1" value="8" step="0.1">
+                            </div>
+                            <div class="calc-input">
+                                <label>Upper fc (Hz):</label>
+                                <input type="number" id="bpf-fc2" value="13" step="0.1">
+                            </div>
+                        </div>
+                        <div class="calc-result" id="bpf-result">Bandwidth = 5 Hz</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Biomedical Application</h3>
+                    <div class="biomedical-app">
+                        <strong>EEG (Electroencephalogram) analysis:</strong> Isolates specific brainwave frequency bands like Alpha waves (8-13 Hz) or Beta waves (13-30 Hz) for diagnosing neurological conditions.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Band Reject Filter -->
+            <div class="filter-card">
+                <div class="filter-title">
+                    <div class="filter-icon brf-icon">🚫</div>
+                    4. Band Reject Filter (Notch Filter)
+                </div>
+
+                <div class="section">
+                    <h3>Concept Explanation</h3>
+                    <div class="concept">
+                        A band-reject or notch filter does the opposite of BPF. It rejects frequencies within a specific band and passes all others. Highly effective for removing single interfering frequencies.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Block Diagram</h3>
+                    <div class="diagram">
+                        <svg class="circuit-svg" viewBox="0 0 400 200">
+                            <!-- Input -->
+                            <line x1="20" y1="100" x2="60" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="10" y="95" font-size="12" fill="#333">Vin</text>
+                            
+                            <!-- Signal split -->
+                            <circle cx="80" cy="100" r="3" fill="#333"/>
+                            <line x1="80" y1="80" x2="80" y2="120" stroke="#333" stroke-width="2"/>
+                            
+                            <!-- Upper path - LPF -->
+                            <line x1="80" y1="80" x2="120" y2="80" stroke="#333" stroke-width="2"/>
+                            <rect x="120" y="60" width="60" height="40" fill="#ffe8e8" stroke="#ff6b6b" stroke-width="2"/>
+                            <text x="140" y="85" font-size="12" fill="#333">LPF</text>
+                            
+                            <!-- Lower path - HPF -->
+                            <line x1="80" y1="120" x2="120" y2="120" stroke="#333" stroke-width="2"/>
+                            <rect x="120" y="100" width="60" height="40" fill="#e8f4f8" stroke="#4ecdc4" stroke-width="2"/>
+                            <text x="140" y="125" font-size="12" fill="#333">HPF</text>
+                            
+                            <!-- Summer -->
+                            <circle cx="250" cy="100" r="20" fill="#f0f0f0" stroke="#333" stroke-width="2"/>
+                            <text x="245" y="105" font-size="16" fill="#333">Σ</text>
+                            
+                            <!-- Connections to summer -->
+                            <line x1="180" y1="80" x2="230" y2="80" stroke="#333" stroke-width="2"/>
+                            <line x1="230" y1="80" x2="230" y2="100" stroke="#333" stroke-width="2"/>
+                            <line x1="180" y1="120" x2="230" y2="120" stroke="#333" stroke-width="2"/>
+                            <line x1="230" y1="120" x2="230" y2="100" stroke="#333" stroke-width="2"/>
+                            
+                            <!-- Output -->
+                            <line x1="270" y1="100" x2="320" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="325" y="95" font-size="12" fill="#333">Vout</text>
+                            
+                            <!-- Frequency response -->
+                            <text x="80" y="160" font-size="14" fill="#667eea" font-weight="bold">Notch at fn</text>
+                            <path d="M60 170 L140 170 L150 190 L160 170 L240 170" fill="none" stroke="#f093fb" stroke-width="3"/>
+                            <text x="150" y="205" font-size="10" fill="#333">fn</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Formula</h3>
+                    <div class="formula-box">
+                        Defined by notch frequency (fn)<br>
+                        Commonly: fn = 50Hz or 60Hz
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Interactive Calculator</h3>
+                    <div class="interactive-calc">
+                        <div class="calc-inputs">
+                            <div class="calc-input">
+                                <label>Notch Frequency (Hz):</label>
+                                <input type="number" id="brf-fn" value="50" step="1">
+                            </div>
+                            <div class="calc-input">
+                                <label>Region:</label>
+                                <select id="brf-region">
+                                    <option value="50">Europe/Asia (50Hz)</option>
+                                    <option value="60">Americas (60Hz)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="calc-result" id="brf-result">Notch at 50 Hz (Power Line Interference)</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Biomedical Application</h3>
+                    <div class="biomedical-app">
+                        <strong>Power line interference removal:</strong> Most critical application - removes 50Hz or 60Hz power line interference from sensitive biopotential measurements like ECG, EEG, and EMG.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // LPF Calculator
+        function calculateLPF() {
+            const r = parseFloat(document.getElementById('lpf-r').value) * 1000; // Convert to ohms
+            const c = parseFloat(document.getElementById('lpf-c').value) * 1e-6; // Convert to farads
+            const fc = 1 / (2 * Math.PI * r * c);
+            document.getElementById('lpf-result').textContent = `fc ≈ ${fc.toFixed(1)} Hz`;
+        }
+
+        // HPF Calculator
+        function calculateHPF() {
+            const fc = parseFloat(document.getElementById('hpf-fc').value);
+            const r = parseFloat(document.getElementById('hpf-r').value) * 1000; // Convert to ohms
+            const c = 1 / (2 * Math.PI * fc * r) * 1e6; // Convert to microfarads
+            document.getElementById('hpf-result').textContent = `C ≈ ${c.toFixed(2)} μF`;
+        }
+
+        // BPF Calculator
+        function calculateBPF() {
+            const fc1 = parseFloat(document.getElementById('bpf-fc1').value);
+            const fc2 = parseFloat(document.getElementById('bpf-fc2').value);
+            const bw = fc2 - fc1;
+            document.getElementById('bpf-result').textContent = `Bandwidth = ${bw.toFixed(1)} Hz`;
+        }
+
+        // BRF Calculator
+        function calculateBRF() {
+            const fn = parseFloat(document.getElementById('brf-fn').value);
+            const region = document.getElementById('brf-region').value;
+            const regionText = region === '50' ? '(Europe/Asia)' : '(Americas)';
+            document.getElementById('brf-result').textContent = `Notch at ${fn} Hz ${regionText} - Power Line Interference`;
+        }
+
+        // Event listeners
+        document.getElementById('lpf-r').addEventListener('input', calculateLPF);
+        document.getElementById('lpf-c').addEventListener('input', calculateLPF);
+        
+        document.getElementById('hpf-fc').addEventListener('input', calculateHPF);
+        document.getElementById('hpf-r').addEventListener('input', calculateHPF);
+        
+        document.getElementById('bpf-fc1').addEventListener('input', calculateBPF);
+        document.getElementById('bpf-fc2').addEventListener('input', calculateBPF);
+        
+        document.getElementById('brf-fn').addEventListener('input', calculateBRF);
+        document.getElementById('brf-region').addEventListener('change', function() {
+            document.getElementById('brf-fn').value = this.value;
+            calculateBRF();
+        });
+
+        // Initialize calculations
+        calculateLPF();
+        calculateHPF();
+        calculateBPF();
+        calculateBRF();
+
+        // Add some interactive animations
+        document.querySelectorAll('.filter-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        // Smooth scroll for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
